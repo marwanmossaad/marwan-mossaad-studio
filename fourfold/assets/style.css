@@ -33,13 +33,16 @@ header.wrap{padding-top:1.75rem;padding-bottom:1.75rem}
 .hero{padding-top:2.5rem}
 .store{justify-self:start;margin-top:.5rem;padding:1.05rem 1.8rem;border-radius:2rem;background:#FFC94D;color:#0C2B2A;font-weight:600;text-decoration:none}
 /* The phone runs off the bottom, and one part comes out of it */
-.phone{position:relative;align-self:end;width:100%;max-width:24rem;justify-self:center;margin-bottom:calc(-1*var(--cut));border:.6rem solid #062221;border-radius:3.6rem;box-shadow:0 2rem 5rem #0006}
+.phone{position:relative;align-self:end;width:100%;max-width:24rem;justify-self:center;margin-bottom:calc(-1*var(--cut));border:.6rem solid #062221;border-radius:3.6rem;isolation:isolate}
+/* The case and its shadow, on a layer of their own: Safari leaves gaps in the
+   corners when it redraws a round border behind something that moves */
+.phone::before{content:"";position:absolute;inset:-.6rem;z-index:-1;border-radius:3.6rem;background:#062221;box-shadow:0 2rem 5rem #0006;will-change:transform}
 .phone>img:first-child{display:block;width:100%;height:auto;border-radius:3rem}
-.pop{position:absolute;height:auto;box-shadow:0 1.1rem 2.4rem #0006}
+.pop{position:absolute;will-change:transform;height:auto;box-shadow:0 1.1rem 2.4rem #0006}
 .pop.a{left:-3.2%;top:11.9%;width:106.4%;border-radius:1.6rem}
 .pop.b{left:-8%;top:19.6%;width:55%;border-radius:.95rem}
 /* The moving parts, see motion.js */
-.play{position:absolute;inset:0;overflow:hidden;border-radius:3rem;container-type:inline-size;pointer-events:none}
+.play{position:absolute;inset:0;overflow:hidden;border-radius:3rem;container-type:inline-size;pointer-events:none;will-change:transform}
 section{padding:6rem 0}
 section.lit{padding-bottom:0}
 .steps{list-style:none;padding:0;margin-top:3rem;display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;align-items:end}
@@ -58,4 +61,4 @@ footer span{margin-right:auto}
 .text h1{font-size:clamp(2.5rem,6vw,3.75rem);margin-bottom:.75rem}
 .text h2{font-size:1.625rem;margin:2.75rem 0 .6rem}
 .text p+p{margin-top:.9rem}
-@media (max-width:56rem){.pair,.left{grid-template-columns:1fr}.left>div:first-child{order:0}.pair>div:first-child{padding-bottom:0}section{padding:4.5rem 0}.steps,.faq{grid-template-columns:1fr}.steps li,.steps li:nth-child(n){min-height:0}.phone{max-width:19rem;border-radius:3rem;margin-top:1rem}.phone>img:first-child,.play{border-radius:2.4rem}.pop.a{border-radius:1.25rem}.pop.b{border-radius:.75rem}}
+@media (max-width:56rem){.pair,.left{grid-template-columns:1fr}.left>div:first-child{order:0}.pair>div:first-child{padding-bottom:0}section{padding:4.5rem 0}.steps,.faq{grid-template-columns:1fr}.steps li,.steps li:nth-child(n){min-height:0}.phone{max-width:19rem;border-radius:3rem;margin-top:1rem}.phone::before{border-radius:3rem}.phone>img:first-child,.play{border-radius:2.4rem}.pop.a{border-radius:1.25rem}.pop.b{border-radius:.75rem}}
