@@ -29,33 +29,14 @@
 </div>
 </div>
 
-<section class="try"><div class="wrap">
+<section><div class="wrap">
 <h2>Four questions. Then it decides.</h2>
-<p class="lead">Try it. Change the answers and watch where the task goes.</p>
-<form class="play" onsubmit="return false">
-<div class="asks">
-<div class="ask q1"><label for="name">What is it?</label><input id="name" type="text" value="Board presentation" maxlength="24" autocomplete="off"></div>
-<fieldset class="ask q2"><legend>When is it due?</legend><div class="chips">
-<label><input type="radio" name="due" value="0"><span>Today</span></label>
-<label><input type="radio" name="due" value="6" checked><span>In 6 days</span></label>
-<label><input type="radio" name="due" value="28"><span>In a month</span></label>
-<label><input type="radio" name="due" value="none"><span>Later</span></label></div></fieldset>
-<fieldset class="ask q3"><legend>How much would it hurt if it slipped?</legend><div class="chips">
-<label><input type="radio" name="hurt" value="1"><span>A little</span></label>
-<label><input type="radio" name="hurt" value="2"><span>Some</span></label>
-<label><input type="radio" name="hurt" value="3" checked><span>A lot</span></label></div></fieldset>
-<div class="ask q4"><label for="hours">How many hours will it take?</label><div class="hours"><output id="shown" for="hours">3 h</output><input id="hours" type="range" min="0" max="8" value="3" aria-valuetext="3 hours"></div></div>
-</div>
-<div class="answer">
-<div class="board">
-<div id="first"><b>Do first</b><small>Urgent, important</small></div>
-<div id="plan" class="on"><b>Schedule</b><small>Important</small><span class="pill" id="pill">Board presentation</span></div>
-<div id="hand"><b>Hand off</b><small>Urgent</small></div>
-<div id="drop"><b>Let go</b><small>Neither</small></div>
-</div>
-<p id="why" aria-live="polite">It matters, but there is still time. Fourfold plans it before it gets tight.</p>
-</div>
-</form>
+<ol class="steps">
+<li>What is it? <span>A name is enough</span></li>
+<li>When is it due? <span>Or later, with no deadline</span></li>
+<li>How much would it hurt if it slipped? <span>A little, some or a lot</span></li>
+<li>How many hours will it take? <span>A guess will do</span></li>
+</ol>
 </div></section>
 
 <section class="lit yellow"><div class="wrap pair left">
@@ -94,40 +75,5 @@
 </div></section>
 </main>
 <footer><div class="wrap"><span>© 2026 Marwan Mossaad</span><a href="/fourfold/privacy">Privacy</a><a href="mailto:marwan@marwanmossaad.com">marwan@marwanmossaad.com</a></div></footer>
-<script>
-(function () {
-  var $ = function (id) { return document.getElementById(id); };
-  var form = document.querySelector('.play'), pill = $('pill');
-  var steps = [0.5, 1, 2, 3, 5, 8, 12, 20, 40], perDay = 3;
-  var still = matchMedia('(prefers-reduced-motion: reduce)');
-  function say(h) { return h === 0.5 ? 'half an hour' : h === 1 ? '1 hour' : h + ' hours'; }
-  function show() {
-    var due = form.due.value === 'none' ? null : +form.due.value, matters = +form.hurt.value > 1;
-    var h = steps[+$('hours').value], days = Math.ceil(h / perDay);
-    // The same rule as in the app: close to the date, or close to the last day to start.
-    var tight = due !== null && due - days + 1 <= 2, urgent = due !== null && (due <= 2 || tight);
-    var to = matters ? (urgent ? 'first' : 'plan') : (urgent ? 'hand' : 'drop');
-    $('shown').textContent = (h === 0.5 ? '\u00bd' : h) + ' h';
-    $('hours').setAttribute('aria-valuetext', say(h));
-    pill.textContent = $('name').value.trim() || 'Your task';
-    $('why').textContent = to === 'first'
-      ? (due === 0 ? 'It is due today and it matters. It goes to the top of Today.'
-        : 'It is due in ' + (due === 28 ? 'a month' : due + ' days') + ', but ' + say(h) + ' take ' + days + ' days at 3 hours a day. Start now.')
-      : to === 'plan' ? (due === null ? 'It matters, but nothing is pushing you. Fourfold still makes time for it, so it does not get lost.'
-        : 'It matters, but there is still time. Fourfold plans it before it gets tight.')
-      : to === 'hand' ? 'It cannot wait, but it hardly matters. Give it to someone else if you can.'
-      : 'It is not urgent and it hardly matters. You can say no to this one.';
-    if (pill.parentNode.id === to) return;
-    var a = pill.getBoundingClientRect();
-    document.querySelector('.board .on').classList.remove('on');
-    $(to).classList.add('on'); $(to).appendChild(pill);
-    var b = pill.getBoundingClientRect();
-    if (!still.matches && pill.animate) pill.animate(
-      [{ transform: 'translate(' + (a.left - b.left) + 'px,' + (a.top - b.top) + 'px)' }, { transform: 'none' }],
-      { duration: 620, easing: 'cubic-bezier(.3,1.35,.5,1)' });
-  }
-  form.addEventListener('input', show); form.addEventListener('change', show); show();
-})();
-</script>
 </body>
 </html>
