@@ -45,6 +45,7 @@ header.wrap{padding-top:1.75rem;padding-bottom:1.75rem}
 .play{position:absolute;inset:0;overflow:hidden;border-radius:3rem;container-type:inline-size;pointer-events:none;will-change:transform}
 section{padding:6rem 0}
 section.lit{padding-bottom:0}
+.why{max-width:38rem;margin-top:1.25rem}
 .steps{list-style:none;padding:0;margin-top:3rem;display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;align-items:end}
 .steps li{border-radius:1.9rem;padding:1.5rem 1.6rem;display:flex;flex-direction:column;justify-content:space-between;gap:1rem;font:500 1.5rem/1.2 "Red Hat Display",system-ui,sans-serif}
 .steps span{font:400 1rem "Red Hat Text",system-ui,sans-serif}
