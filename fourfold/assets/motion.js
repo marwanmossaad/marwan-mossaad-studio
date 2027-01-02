@@ -6,7 +6,7 @@
   if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
 
   const W = 804, H = 1740; // the size of the pictures; all numbers below are in it
-  const day = n => '/fourfold/assets/' + n + '_day.webp';
+  const day = n => '/fourfold/assets/' + n + '_day.webp?v=8';
   const q = (s, r = document) => r.querySelector(s);
   const PACE = .7; // one dial for the speed of everything: smaller is faster
   const wait = ms => new Promise(r => setTimeout(r, ms * PACE));
@@ -111,11 +111,11 @@
     const first = [40, 345, 345, 460], plan = [419, 345, 345, 460];
     const a = box(l, first, undefined, { overflow: 'hidden', background: '#EDE1CA' });
     const b = box(l, plan, undefined, { overflow: 'hidden', background: '#F4EBDC' });
-    const reviews = piece(a, 'matrix', [55, 436, 315, 69], first, 18);
-    const site = piece(b, 'matrix', [434, 515, 315, 69], plan, 18);
-    const hire = piece(b, 'matrix', [434, 436, 315, 69], plan, 18);
-    const client = piece(b, 'matrix', [434, 357, 315, 69], plan, 18);
-    const board = piece(a, 'matrix', [55, 357, 315, 69], first, 18);
+    const reviews = piece(a, 'matrix', [55, 472, 315, 70], first, 18);
+    const site = piece(b, 'matrix', [434, 516, 315, 106], plan, 18);
+    const hire = piece(b, 'matrix', [434, 436, 315, 70], plan, 18);
+    const client = piece(b, 'matrix', [434, 357, 315, 70], plan, 18);
+    const board = piece(a, 'matrix', [55, 357, 315, 106], first, 18);
     const all = [reviews, site, hire, client, board];
     [...all, pop].forEach(e => e.style.visibility = 'hidden');
     when(phone, .4, async () => {
@@ -128,20 +128,19 @@
       await wait(250);
       pop.style.visibility = '';
       board.remove();
-      await lift(pop, [-64.3, 341, 442.2, 97], [55, 357, 315, 69]).finished;
+      await lift(pop, [-64.3, 341, 442.2, 148.3], [55, 357, 315, 106]).finished;
       await wait(700);
       // Client proposal: from Schedule to Do first
-      const go = piece(l, 'matrix', [434, 357, 315, 69], undefined, 18, [55, 515, 315, 69]);
+      const go = piece(l, 'matrix', [434, 357, 315, 70], undefined, 18, [55, 551, 315, 70]);
       client.remove();
-      const dx = (434 - 55) / 315 * 100, dy = (357 - 515) / 69 * 100;
+      const dx = (434 - 55) / 315 * 100, dy = (357 - 551) / 70 * 100;
       const move = run(go, [
         { transform: `translate(${dx}%,${dy}%)`, boxShadow: '0 0 0 #0000' },
         { transform: `translate(${dx}%,${dy}%) scale(1.09)`, boxShadow: '0 .8rem 1.6rem #0005', offset: .25, easing: 'cubic-bezier(.6,0,.2,1)' },
         { transform: 'scale(1.09)', boxShadow: '0 .8rem 1.6rem #0005', offset: .8 },
         { transform: 'none', boxShadow: '0 0 0 #0000' }
       ], { duration: 1500, easing: 'ease-out' });
-      const up = -79 / 69 * 100;
-      [hire, site].forEach((e, i) => run(e, [{ transform: 'none' }, { transform: `translateY(${up}%)` }],
+      [[hire, 70], [site, 106]].forEach(([e, h], i) => run(e, [{ transform: 'none' }, { transform: `translateY(${-79.5 / h * 100}%)` }],
         { duration: 520, delay: 620 + i * 80, easing: EASE, fill: 'forwards' }));
       await move.finished;
       // The numbers follow: 2 to do first becomes 3, and the counts swap
@@ -173,9 +172,9 @@
     jars.forEach((j, n) => {
       const jar = box(l, j.at, undefined, { overflow: 'hidden', background: j.bg, borderRadius: 34 / W * 100 + 'cqw' });
       const cuts = j.rows.flatMap(y => j.cols.map(x => [x, y, 46, 46]));
-      cuts.push(...(n ? [[239, 543, 46, 46]] : [[57, 295, 46, 46], [106, 295, 46, 46], [156, 320, 45, 21], [156, 295, 45, 21]]));
+      cuts.push(...(n ? [[239, 543, 46, 46]] : [[57, 295, 46, 46], [106, 295, 46, 46], [155, 295, 22, 46], [179, 295, 23, 46]]));
       cuts.forEach((c, i) => {
-        const e = piece(jar, 'month', c, j.at, 23);
+        const e = piece(jar, 'month', c, j.at, c[2] < 40 ? 0 : 23); // half a marble brings its own shape
         e.style.visibility = 'hidden';
         falls.push([e, (c[1] + c[3] - 270) / c[3] * 100, 200 + (n ? 21 : 0) * 75 + i * 75]);
       });
